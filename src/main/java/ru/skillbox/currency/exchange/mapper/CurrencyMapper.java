@@ -4,10 +4,11 @@ import org.mapstruct.Mapper;
 import ru.skillbox.currency.exchange.dto.CurrencyDto;
 import ru.skillbox.currency.exchange.entity.Currency;
 
+/** Converts currency entities to DTOs and back. */
 @Mapper(componentModel = "spring")
 public interface CurrencyMapper {
 
-    CurrencyDto convertToDto(Currency currency);
+  CurrencyDto convertToDto(Currency currency);
 
-    Currency convertToEntity(CurrencyDto currencyDto);
+  Currency convertToEntity(CurrencyDto currencyDto);
 }
