@@ -1,9 +1,13 @@
 package ru.skillbox.currency.exchange.service;
 
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import ru.skillbox.currency.exchange.dto.CurrencyDto;
+import ru.skillbox.currency.exchange.dto.CurrencyListDto;
+import ru.skillbox.currency.exchange.dto.CurrencyShortDto;
 import ru.skillbox.currency.exchange.entity.Currency;
 import ru.skillbox.currency.exchange.mapper.CurrencyMapper;
 import ru.skillbox.currency.exchange.repository.CurrencyRepository;
@@ -22,6 +26,15 @@ public class CurrencyService {
     Currency currency = repository.findById(id)
         .orElseThrow(() -> new RuntimeException("Currency not found with id: " + id));
     return mapper.convertToDto(currency);
+  }
+
+  /** Returns all currencies sorted by name with their current rates. */
+  public CurrencyListDto getAll() {
+    log.info("CurrencyService method getAll executed");
+    List<CurrencyShortDto> currencies = repository.findAll(Sort.by("name")).stream()
+        .map(mapper::convertToShortDto)
+        .toList();
+    return new CurrencyListDto(currencies);
   }
 
   /** Converts the amount to rubles using the rate of the currency with the given numeric code. */

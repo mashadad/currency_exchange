@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import ru.skillbox.currency.exchange.dto.CurrencyDto;
+import ru.skillbox.currency.exchange.dto.CurrencyListDto;
 import ru.skillbox.currency.exchange.service.CurrencyService;
 
 /** REST API for currencies. */
@@ -18,6 +19,11 @@ import ru.skillbox.currency.exchange.service.CurrencyService;
 @RequestMapping("api/currency")
 public class CurrencyController {
   private final CurrencyService service;
+
+  @GetMapping
+  ResponseEntity<CurrencyListDto> getAll() {
+    return ResponseEntity.ok(service.getAll());
+  }
 
   @GetMapping(value = "/{id}")
   ResponseEntity<CurrencyDto> getById(@PathVariable("id") Long id) {
