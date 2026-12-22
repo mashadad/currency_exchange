@@ -20,4 +20,9 @@ spring:
         show_sql: true
         hbm2ddl:
           auto: none
+currency:
+  cbr:
+    url: ${CBR_URL:https://cbr.ru/scripts/XML_daily.asp}
+    update-rate-ms: 3600000
+    initial-delay-ms: 0
 
