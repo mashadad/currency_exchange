@@ -20,7 +20,7 @@ import lombok.Setter;
 public class Currency {
   @Id
   @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "sequence")
-  @SequenceGenerator(name = "sequence", sequenceName = "create_sequence", allocationSize = 0)
+  @SequenceGenerator(name = "sequence", sequenceName = "create_sequence", allocationSize = 1)
   @Column(name = "id")
   private Long id;
 
