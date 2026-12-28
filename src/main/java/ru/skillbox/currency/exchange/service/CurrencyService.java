@@ -41,7 +41,7 @@ public class CurrencyService {
   public Double convertValue(Long value, Long numCode) {
     log.info("CurrencyService method convertValue executed");
     Currency currency = repository.findByIsoNumCode(numCode);
-    return value * currency.getValue();
+    return value * currency.getValue() / currency.getNominal();
   }
 
   /** Creates a new currency. */
